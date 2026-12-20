@@ -1,0 +1,8 @@
+{
+  "scope": "Service Worker 离线缓存策略器，按在线态与缓存命中标志决定 cache-first 响应来源并淘汰超额条目。",
+  "domain": "资源大小、缓存容量与离线命中策略共 48 组离线资源缓存验证。",
+  "mutant": [
+    "    if sw.used + size > sw.cap {",
+    "    if false {"
+  ]
+}
