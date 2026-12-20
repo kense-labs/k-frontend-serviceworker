@@ -1,7 +1,7 @@
 namespace frontend_serviceworker;
 
 import std;
-import .internal.core;
+import .internal.frontend_serviceworker_core;
 
 struct SwCache {
     used:      i64 = 0,
@@ -28,7 +28,7 @@ fn cache_resource(sw: SwCache&, size: i64, status: i64) -> CacheResult {
     if status != 200 {
         return CacheResult { ok: false, rc: 2, used: sw.used, .. };
     }
-    if sw.cap <= 0 || !core::fits_cache(size, sw.cap) {
+    if sw.cap <= 0 || !frontend_serviceworker_core::fits_cache(size, sw.cap) {
         return CacheResult { ok: false, rc: 1, used: sw.used, .. };
     }
     var ev = false;
