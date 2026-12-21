@@ -17,14 +17,14 @@ struct CacheResult {
     used:    i64  = 0,
 }
 
-fn serviceworker_diagnostic(rc: i64) -> const u8[:] {
+inline fn serviceworker_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "resource_exceeds_cache_cap"; }
     if rc == 2 { return "uncacheable_http_status"; }
     return "unknown_error";
 }
 
-fn cache_resource(sw: SwCache&, size: i64, status: i64) -> CacheResult {
+inline fn cache_resource(sw: SwCache&, size: i64, status: i64) -> CacheResult {
     if status != 200 {
         return CacheResult { ok: false, rc: 2, used: sw.used, .. };
     }
