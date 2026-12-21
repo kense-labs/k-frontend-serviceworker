@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `f5b838adfb29fa0e4ef4f27f395da3c1e7fc2b6b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `69fdf87a61fc8c6d08a988a5946c9d88daa15b6d`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Service Worker 离线缓存策略器，按在线态与缓存命中标志决定 cache-first 响应来源并淘汰超额条目。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 6 个，为假的有 18 个。
 - 输入边界为资源大小、缓存容量与离线命中策略共 48 组离线资源缓存验证。
